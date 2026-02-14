@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Surprise Full</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Pacifico', cursive;
+}
+
+body{
+  height:100vh;
+  background:linear-gradient(135deg,#4b0082,#1a0033); /* dark purple background */
+  overflow:hidden;
+}
+
+/* --- First Intro --- */
+#intro{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  z-index:100;
+  color:white;
+}
+
+.cat{
+  width:120px;
+  height:120px;
+  background:white;
+  border-radius:50%;
+  position:relative;
+  margin:0 auto 20px;
+  box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+.ear{
+  width:40px;
+  height:40px;
+  background:white;
+  position:absolute;
+  top:-20px;
+  border-radius:50%;
+}
+.ear.left{left:10px;}
+.ear.right{right:10px;}
+.eye{
+  width:15px;
+  height:15px;
+  background:black;
+  border-radius:50%;
+  position:absolute;
+  top:50px;
+  animation:blink 4s infinite;
+}
+.eye.left{left:35px;}
+.eye.right{right:35px;}
+@keyframes blink{
+  0%,90%,100%{height:15px;}
+  95%{height:2px;}
+}
+.nose{
+  width:12px;
+  height:12px;
+  background:pink;
+  border-radius:50%;
+  position:absolute;
+  top:70px;
+  left:50%;
+  transform:translateX(-50%);
+}
+
+button{
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  background:#ff4d6d;
+  color:white;
+  font-size:18px;
+  cursor:pointer;
+  transition:.3s;
+  box-shadow:0 8px 20px rgba(0,0,0,.2);
+  margin-top:35px;
+}
+button:hover{
+  transform:scale(1.1);
+  background:#ff1e56;
+}
+
+/* Floating hearts in intro */
+.heart{
+  position:absolute;
+  color:#ff4d6d;
+  font-size:18px;
+  animation:float 6s linear infinite;
+  opacity:.7;
+  z-index:0;
+}
+@keyframes float{
+  0%{transform:translateY(100vh);}
+  100%{transform:translateY(-10vh);}
+}
+
+/* --- Garden (Second Part) --- */
+.garden{
+  position:relative;
+  width:100%;
+  height:100%;
+  display:none;
+}
+
+.message{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  white-space:nowrap;
+  font-size:2.2em; /* slightly smaller for phone */
+  color:#ff69b4; /* pink Happy Valentine's Day */
+  text-align:center;
+  text-shadow:0 0 25px #ffb6c1;
+  opacity:0;
+  animation:fadeIn 3s forwards 1s;
+}
+@keyframes fadeIn{to{opacity:1;}}
+
+.tulip{position:absolute;bottom:0;transform-origin:bottom;animation:sway 4s ease-in-out infinite alternate;}
+@keyframes sway{from{transform:rotate(-3deg);}to{transform:rotate(3deg);}}
+
+.stem{width:6px;height:0;background:linear-gradient(#2e7d32,#1b5e20);margin:0 auto;border-radius:5px;animation:growStem 2s forwards;}
+@keyframes growStem{to{height:180px;}}
+
+.leaf{position:absolute;width:80px;height:40px;background:linear-gradient(#43a047,#1b5e20);border-radius:90px 0 90px 0;top:100px;opacity:0;animation:showLeaf 1s forwards 2s;}
+.leaf.left{left:-70px;transform:rotate(-35deg);}
+.leaf.right{right:-70px;transform:scaleX(-1) rotate(-35deg);}
+@keyframes showLeaf{to{opacity:1;}}
+
+.flower{position:absolute;top:-60px;left:-30px;width:70px;height:70px;transform:scale(0);animation:bloom 1.5s forwards 3s;}
+@keyframes bloom{60%{transform:scale(1.1);}100%{transform:scale(1);}}
+
+.petal{position:absolute;width:45px;height:65px;border-radius:50%;}
+.petal.center{left:13px;}
+.petal.left{left:-5px;transform:rotate(-25deg);}
+.petal.right{left:32px;transform:rotate(25deg);}
+.purple .petal{background:linear-gradient(#ce93d8,#6a1b9a);}
+.pink .petal{background:linear-gradient(#ff9acb,#c2185b);}
+
+/* Tulip positions */
+.t1{left:10%;}.t2{left:25%;}.t3{left:40%;}.t4{left:55%;}.t5{left:70%;}.t6{left:85%;}
+
+/* Falling petals in garden */
+.fall{
+  position:absolute;
+  top:-30px;
+  font-size:22px;
+  animation:fall linear infinite;
+  color:#9b59b6; /* purple falling flowers */
+}
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(360deg);opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<!-- First Intro -->
+<div id="intro">
+  <div class="cat">
+    <div class="ear left"></div>
+    <div class="ear right"></div>
+    <div class="eye left"></div>
+    <div class="eye right"></div>
+    <div class="nose"></div>
+  </div>
+  <h1>Hello Kimmy 😜</h1>
+  <p>I made something special just for you...</p>
+  <button id="startBtn">Click Me 🙈</button>
+</div>
+
+<!-- Second Part Garden -->
+<div class="garden">
+  <div class="message">Happy Valentine’s Day </div>
+
+  <div class="tulip purple t1"><div class="stem"></div><div class="leaf left"></div><div class="leaf right"></div><div class="flower"><div class="petal left"></div><div class="petal center"></div><div class="petal right"></div></div></div>
+  <div class="tulip pink t2"><div class="stem"></div><div class="leaf left"></div><div class="leaf right"></div><div class="flower"><div class="petal left"></div><div class="petal center"></div><div class="petal right"></div></div></div>
+  <div class="tulip purple t3"><div class="stem"></div><div class="leaf left"></div><div class="leaf right"></div><div class="flower"><div class="petal left"></div><div class="petal center"></div><div class="petal right"></div></div></div>
+  <div class="tulip pink t4"><div class="stem"></div><div class="leaf left"></div><div class="leaf right"></div><div class="flower"><div class="petal left"></div><div class="petal center"></div><div class="petal right"></div></div></div>
+  <div class="tulip purple t5"><div class="stem"></div><div class="leaf left"></div><div class="leaf right"></div><div class="flower"><div class="petal left"></div><div class="petal center"></div><div class="petal right"></div></div></div>
+  <div class="tulip pink t6"><div class="stem"></div><div class="leaf left"></div><div class="leaf right"></div><div class="flower"><div class="petal left"></div><div class="petal center"></div><div class="petal right"></div></div></div>
+</div>
+
+<script>
+// Intro floating hearts
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=Math.random()*4+4+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),8000);
+},500);
+
+// Click to go garden
+const startBtn=document.getElementById("startBtn");
+const intro=document.getElementById("intro");
+const garden=document.querySelector(".garden");
+
+startBtn.onclick=()=>{
+  intro.style.display="none";
+  garden.style.display="block";
+
+  // Create stars
+  for(let i=0;i<80;i++){
+    const star=document.createElement("div");
+    star.className="star";
+    star.style.left=Math.random()*100+"vw";
+    star.style.top=Math.random()*70+"vh";
+    star.style.width=star.style.height=Math.random()*3+1+"px";
+    star.style.animationDuration=Math.random()*2+1+"s";
+    document.body.appendChild(star);
+  }
+
+  // Falling purple petals
+  setInterval(()=>{
+    const f=document.createElement("div");
+    f.className="fall";
+    f.innerHTML="🌸";
+    f.style.left=Math.random()*100+"vw";
+    f.style.animationDuration=Math.random()*5+4+"s";
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),8000);
+  },400);
+};
+</script>
+
+</body>
+</html>
